@@ -6,7 +6,7 @@
   --slot-w: clamp(55px, 8vw, 80px);
   --slot-h: clamp(75px, 10vw, 100px);
 
-  /* Kleuren van het spel */
+  /* kleuren */
   --c-bg: #1a120c;
   --c-bg-deep: #120c08;
   --c-text: #efe2c6;
@@ -26,7 +26,7 @@
   --c-ember: #e2561f;
   --c-ember-text: #ffd9a0;
 
-  /* Kaarten: staalblauw, evolved in goud */
+  /* kaarten */
   --c-card: linear-gradient(160deg, #5c7ea6 0%, #2b4669 70%, #1c3250 100%);
   --c-card-edge: #7d9cc0;
   --c-card-text: #e6eef8;

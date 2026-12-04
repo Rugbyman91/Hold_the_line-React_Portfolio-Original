@@ -1,4 +1,3 @@
-// Grote kaart van een unit, verschijnt als je in de shop op een unit klikt
 export default function CharacterDetail({ character }) {
     return (
         <div

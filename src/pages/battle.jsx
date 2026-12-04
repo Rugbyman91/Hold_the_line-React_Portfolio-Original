@@ -33,7 +33,6 @@ export default function Battle(){
         battleSpeed.current = speed
     }
 
-    // Het gevecht start één keer, wanneer de pagina opent
     React.useEffect(() => {
 
         let cancelled = false
@@ -84,7 +83,7 @@ export default function Battle(){
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
-    // De vijand staat gespiegeld: backline bovenaan, frontline onderaan
+    // vijand gespiegeld: backline boven
     const enemyOrder = [4, 5, 6, 7, 0, 1, 2, 3]
     const playerOrder = [0, 1, 2, 3, 4, 5, 6, 7]
 

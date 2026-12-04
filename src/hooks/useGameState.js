@@ -9,7 +9,6 @@ import {
     emptyBench
 } from "../Data/constants"
 
-// Alle state van een run op één plek. Layout geeft dit door via GameContext.
 export function useGameState(){
 
     const [teamPlayer, setTeamPlayer] = React.useState(emptyTeam)

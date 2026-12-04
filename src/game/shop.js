@@ -1,7 +1,6 @@
 import { baseCharacters, getEvoCharacterById } from "../Data/Characters/characterManager"
 import { SHOP_SIZE } from "../Data/constants"
 
-// Hoe verder je geraakt, hoe sterker de units in de shop
 export function getTier(wave){
     if (wave <= 2) return 1;
     if (wave <= 5) return 2;
@@ -10,7 +9,6 @@ export function getTier(wave){
     return 5;
 }
 
-// Geeft 3 willekeurige units uit de gekozen factions terug
 export function rollShop(selectedFaction, tier) {
 
     const factionCharacters = baseCharacters.filter(
@@ -30,7 +28,7 @@ export function rollShop(selectedFaction, tier) {
         options.push(factionCharacters[randomIndex])
     }
 
-    // In tier 1 zit er altijd minstens één knight in de shop
+    // tier 1: altijd een knight
     if (tier < 2 && !options.some(char => char.class === "knight")) {
         const knight = factionCharacters.find(char => char.class === "knight")
 
@@ -43,8 +41,7 @@ export function rollShop(selectedFaction, tier) {
     return options
 }
 
-// Bij 3 dezelfde base units worden ze samengevoegd tot één evolved unit.
-// Geeft een nieuw team en een nieuwe bench terug.
+// 3 dezelfde -> evolved
 export function checkUpgrade(characterId, team, bench) {
 
     const newTeam = [...team]
@@ -57,11 +54,11 @@ export function checkUpgrade(characterId, team, bench) {
         return { team: newTeam, bench: newBench }
     }
 
-    // Alle exemplaren weghalen
+    // alles weg
     teamMatches.forEach(index => { newTeam[index] = null })
     benchMatches.forEach(index => { newBench[index] = null })
 
-    // De evolved unit komt op de plaats van het eerste exemplaar, liefst in het team
+    // evolved op plaats van de eerste, team voor bench
     const upgradedCharacter = getEvoCharacterById(characterId)
 
     if (teamMatches.length > 0) {
@@ -73,7 +70,6 @@ export function checkUpgrade(characterId, team, bench) {
     return { team: newTeam, bench: newBench }
 }
 
-// Indexen van de niet-evolved units met dit id
 function findMatches(characters, characterId) {
     return characters
         .map((character, index) =>

@@ -34,7 +34,6 @@ export default function Home() {
         }
     }
 
-    // Een nieuwe run begint altijd met een leeg team, startgoud en wave 1
     function startRun(){
         RestartSameFactions()
         ConfirmFaction(selectedFaction)

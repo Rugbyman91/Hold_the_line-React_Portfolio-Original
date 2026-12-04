@@ -16,7 +16,7 @@ export default function Organiser(){
     const [shopCharacters, setShopCharacters] = React.useState(() => rollShop(selectedFaction, tier))
     const [paidReroll, setPaidReroll] = React.useState(false);
 
-    // De eerste reroll per ronde is gratis, daarna kost het goud
+    // eerste reroll gratis
     function rerollTheShop(){
         if(!paidReroll){
             setPaidReroll(true)
@@ -35,7 +35,7 @@ export default function Organiser(){
     }
 
     function handleDrop(targetIndex, targetSource) {
-        // Iets van buiten het spel gesleept (tekst, bestand, ...)
+        // drop van buiten het spel
         if (draggedId === null) return
 
         const sourceIndex = draggedId.index
@@ -98,7 +98,7 @@ export default function Organiser(){
         const draggedCharacter = sourceArray[sourceIndex]
         const targetCharacter = targetArray[targetIndex]
 
-        // Verplaatsen naar een lege slot of van plaats wisselen
+        // Verplaatsen of swappen
         sourceArray[sourceIndex] = targetCharacter
         targetArray[targetIndex] = draggedCharacter
 
@@ -106,7 +106,6 @@ export default function Organiser(){
         setArray(targetSource, targetArray)
     }
 
-    // Kopie van de array, zodat we de state niet rechtstreeks aanpassen
     function getArray(source) {
         if (source === "team") return [...teamPlayer]
         if (source === "bench") return [...benchPlayer]

@@ -44,7 +44,7 @@
   cursor: pointer;
 }
 
-/* Gekozen faction krijgt een gouden rand */
+/* gekozen faction */
 .faction-navigation button.selected {
   border-color: var(--c-gold);
   box-shadow: 0 0 0 2px var(--c-gold), 0 0 14px rgba(217, 164, 65, 0.7);
@@ -93,7 +93,7 @@
   font-size: clamp(15px, 2vw, 18px);
 }
 
-/* Kleuren per faction: stof + accentkleur voor tekst en rand */
+/* faction kleuren */
 .faction-navigation .human {
   background: linear-gradient(180deg, #2f62d6, #1a3c96);
   border: #f0c45a solid 2px;

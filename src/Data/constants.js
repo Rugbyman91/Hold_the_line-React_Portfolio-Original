@@ -1,5 +1,3 @@
-// Vaste waarden van het spel, zodat ze maar op één plek staan
-
 export const TEAM_SIZE = 8;
 export const FRONTROW_SIZE = 4;
 export const BENCH_SIZE = 5;

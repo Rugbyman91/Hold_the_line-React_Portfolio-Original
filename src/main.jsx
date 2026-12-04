@@ -5,7 +5,7 @@ import {
     createRoutesFromElements,
     Route
 } from "react-router"
-// RouterProvider uit react-router/dom, nodig voor navigate(..., { flushSync: true })
+// react-router/dom nodig voor flushSync
 import { RouterProvider } from "react-router/dom"
 import './index.css'
 import Layout from './components/Layout.jsx'

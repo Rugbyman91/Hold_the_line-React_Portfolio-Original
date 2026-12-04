@@ -1,17 +1,15 @@
-// Klasse van een slot: leeg, gewone unit of evolved unit
 function slotClass(character) {
     if (!character) return "character-slot"
     return `character-slot ${character.evolved ? "evolved" : "normal"}`
 }
 
-// Slot in de shop, het team of de bench: units kan je slepen en aanklikken
 export function CharacterSlot({ character, index, source, onDragStart, onDrop, onSelect }) {
     return (
         <div
             className={slotClass(character)}
             onDragOver={(event) => event.preventDefault()}
             onDrop={(event) => {
-                // Niet ook nog eens laten afhandelen door de rij rond het slot
+                // anders ook drop op de shoprij
                 event.stopPropagation()
                 onDrop(index, source)
             }}
@@ -44,7 +42,7 @@ export function CharacterSlot({ character, index, source, onDragStart, onDrop, o
     )
 }
 
-// Slot tijdens het gevecht: data-index en data-source zijn nodig voor de animaties
+// data-index/source nodig voor animaties
 export function BattleSlot({ character, index, source }) {
     return (
         <div

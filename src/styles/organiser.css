@@ -166,7 +166,7 @@
   }
 }
 
-/* Het reroll-icoon is zwart, op de donkere achtergrond maken we het licht */
+/* reroll-icoon wit */
 .retry-roll img {
   filter: invert(1);
 }
