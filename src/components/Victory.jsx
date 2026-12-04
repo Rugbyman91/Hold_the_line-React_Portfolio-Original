@@ -1,8 +1,9 @@
-import { NavLink, useOutletContext } from "react-router"
+import { NavLink } from "react-router"
+import { useGame } from "../context/GameContext"
 
 export default function Victory()
 {
-     const { ResetGame, RestartSameFactions } = useOutletContext()
+     const { ResetGame, RestartSameFactions } = useGame()
 
     return(
         <div className="resolution-screen">

@@ -1,12 +1,13 @@
 import React from "react";
-import { NavLink, useOutletContext } from "react-router"
+import { NavLink } from "react-router"
+import { useGame } from "../context/GameContext"
 import { factions } from "../Data/Characters/characterManager";
 import HowToPlay from "../components/HowToPlay"
 
 function App() {
         
         const { setTeamPlayer, setBenchPlayer, selectedFaction, setSelectedFaction,
-                amountOfFactions, setAmountOfFactions, ConfirmFaction } = useOutletContext();
+                amountOfFactions, setAmountOfFactions, ConfirmFaction } = useGame();
         const [showHowTo, setShowHowTo] = React.useState(false)
 
         function selectFaction(faction){

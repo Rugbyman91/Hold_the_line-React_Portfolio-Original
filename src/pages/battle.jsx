@@ -1,6 +1,6 @@
 import React from 'react';
 import { createBattleSlots } from '../components/Functions/Functions'
-import { useOutletContext } from 'react-router'
+import { useGame } from '../context/GameContext'
 import { getWave } from '../Data/waveManager.js'
 import { battleMechanics, createEnemyTeam, createBattleTeam } from '../components/Functions/BattleFunctions.jsx';
 import { animateAttack, animateHit } from '../components/Functions/BattleAnimations.jsx'
@@ -17,7 +17,7 @@ export default function Battle(){
         setWallet,
         setWave,
         setIgnoreBattleProtection
-    } = useOutletContext()
+    } = useGame()
     const currentWave = getWave(wave, selectedEnemyFaction)
     const battleBoardRef = React.useRef(null)
     const [battleTeam, setBattleTeam] = React.useState(() => {

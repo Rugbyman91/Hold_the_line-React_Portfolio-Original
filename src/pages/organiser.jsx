@@ -1,11 +1,12 @@
 import React from 'react';
-import { useOutletContext, Link } from 'react-router'
+import { Link } from 'react-router'
+import { useGame } from '../context/GameContext'
 import { createSlots } from '../components/Functions/Functions'
 import { getCharacterById, getEvoCharacterById, baseCharacters } from '../Data/Characters/characterManager'
 
 export default function Organiser(){
 
-    const { teamPlayer, benchPlayer, setTeamPlayer, setBenchPlayer, selectedFaction, wallet, setWallet, tier, wave } = useOutletContext();
+    const { teamPlayer, benchPlayer, setTeamPlayer, setBenchPlayer, selectedFaction, wallet, setWallet, tier, wave } = useGame();
     const [selectedCharacter, setSelectedCharacter] = React.useState(null)
     const [ draggedId, setDraggedId ] = React.useState(null);
     const [ shopCharacters, setShopCharacters] = React.useState([])
