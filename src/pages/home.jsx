@@ -1,19 +1,18 @@
 import React from "react";
-import { NavLink, useOutletContext, useNavigate } from "react-router"
+import { NavLink, useOutletContext } from "react-router"
 import { factions } from "../Data/Characters/characterManager";
-import '../App.css'
 import HowToPlay from "../components/HowToPlay"
 
 function App() {
         
-        const { setTeamPlayer, setBenchPlayer, selectedFaction, setSelectedFaction, setSelectedEnemyFaction, 
+        const { setTeamPlayer, setBenchPlayer, selectedFaction, setSelectedFaction,
                 amountOfFactions, setAmountOfFactions, ConfirmFaction } = useOutletContext();
         const [showHowTo, setShowHowTo] = React.useState(false)
 
         function selectFaction(faction){
-                let newFaction = null
-                if(selectedFaction.includes(faction)) newFaction = selectedFaction.filter(item => (item !== faction))
-                else newFaction = [...selectedFaction, faction]
+                const newFaction = selectedFaction.includes(faction)
+                        ? selectedFaction.filter(item => item !== faction)
+                        : [...selectedFaction, faction]
                 if(newFaction.length <= amountOfFactions) { setSelectedFaction(newFaction)}
         }
         function lowerAmountOfFactions(){

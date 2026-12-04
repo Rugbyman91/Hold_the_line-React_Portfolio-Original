@@ -14,7 +14,7 @@ export async function battleMechanics(
     let indexPlayer = 0;
     let indexEnemy = 0;
 
-    do {
+    while (true) {
         indexPlayer = await attack(
             playerTeam,
             enemyTeam,
@@ -53,7 +53,7 @@ export async function battleMechanics(
         await PauseBattle(battleSpeed)
         if (isCancelled()) { return "cancelled" }
 
-    } while (true);
+    }
 }
 
 async function attack(
@@ -182,16 +182,6 @@ async function PauseBattle(battleSpeed) {
     const sleep = ms => new Promise(r => setTimeout(r, ms))
     await sleep(1000 * speed)
 }
-const factionOffsets = {
-    human: 0,
-    orc: 8,
-    beast: 16, 
-    undead: 24,
-    dragon: 32,
-    elf: 40,
-    dwarf: 48
-};
-
 export function createEnemyTeam(wave) {
     const enemyTeam = Array(8).fill(null);
 

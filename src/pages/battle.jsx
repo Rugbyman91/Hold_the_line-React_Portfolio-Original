@@ -1,6 +1,6 @@
 import React from 'react';
 import { createBattleSlots } from '../components/Functions/Functions'
-import { useOutletContext, useNavigate } from 'react-router'
+import { useOutletContext } from 'react-router'
 import { getWave } from '../Data/waveManager.js'
 import { battleMechanics, createEnemyTeam, createBattleTeam } from '../components/Functions/BattleFunctions.jsx';
 import { animateAttack, animateHit } from '../components/Functions/BattleAnimations.jsx'

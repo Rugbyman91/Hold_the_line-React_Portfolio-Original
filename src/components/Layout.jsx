@@ -1,5 +1,5 @@
 import React from "react"
-import { Outlet, redirect } from "react-router"
+import { Outlet } from "react-router"
 import Header from "./Header"
 import Footer from "./Footer"
 import { getEnemyFaction } from "./Functions/BattleFunctions"
