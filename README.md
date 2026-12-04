@@ -141,4 +141,4 @@ npm run lint
 
 ## Development
 
-This project is a learning and portfolio project. An expanded version with unit skills, a reworked visual style, touch controls and balance simulations is developed in a separate repository: [Hold_the_line-React_Portfolio](https://github.com/Rugbyman91/Hold_the_line-React_Portfolio).
+This project is a learning and portfolio project, focused on building a complete game in React with clear state management, game logic that is separate from the UI, and tested rules.
