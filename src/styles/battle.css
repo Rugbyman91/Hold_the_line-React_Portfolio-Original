@@ -51,10 +51,11 @@
   margin-left: auto;
 }
 
-.battle-speed button{
+.battle-speed button {
   padding: 5px 10px;
-  background-color: rgb(148, 114, 3);
-  color: black;
+  color: var(--c-text);
 
   border-radius: 6px;
+  background: var(--c-iron);
+  border: 1px solid var(--c-gold);
 }

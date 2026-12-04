@@ -5,6 +5,34 @@
 :root {
   --slot-w: clamp(55px, 8vw, 80px);
   --slot-h: clamp(75px, 10vw, 100px);
+
+  /* Kleuren (zelfde palet als de uitbreiding) */
+  --c-bg: #1a120c;
+  --c-bg-deep: #120c08;
+  --c-text: #efe2c6;
+  --c-text-dim: #cdb892;
+  --c-ink: #3a2a1d;
+  --c-parchment: #dcc79c;
+  --c-wood: linear-gradient(180deg, #46321f, #382718);
+  --c-wood-edge: #5b4129;
+  --c-slate: linear-gradient(180deg, #4a535c, #3a4249);
+  --c-slate-edge: #5f6a74;
+  --c-moss: radial-gradient(ellipse at 50% 45%, #2f4227 0%, #263620 55%, #1c2918 100%);
+  --c-moss-edge: #52693f;
+  --c-terracotta: #9c4a2a;
+  --c-slate-blue: #4f7590;
+  --c-gold: #d9a441;
+  --c-iron: linear-gradient(180deg, #403a34 0%, #221d19 55%, #2e2823 100%);
+  --c-ember: #e2561f;
+  --c-ember-text: #ffd9a0;
+
+  /* Kaarten: staalblauw, evolved in goud */
+  --c-card: linear-gradient(160deg, #5c7ea6 0%, #2b4669 70%, #1c3250 100%);
+  --c-card-edge: #7d9cc0;
+  --c-card-text: #e6eef8;
+  --c-card-evolved: linear-gradient(160deg, #f6d98a 0%, #d9a441 45%, #9a6b1c 100%);
+  --c-card-evolved-edge: #fff4c4;
+  --c-card-evolved-text: #2a1a06;
 }
 
 * {
@@ -14,6 +42,8 @@
 body {
   margin: 0;
   font-family: Arial, sans-serif;
+  background-color: var(--c-bg);
+  color: var(--c-text);
 }
 
 .layout {
@@ -37,7 +67,8 @@ main {
 
 header {
   min-height: 80px;
-  background-color: gray;
+  background-color: var(--c-bg-deep);
+  border-bottom: 1px solid var(--c-wood-edge);
 
   display: flex;
   flex-wrap: wrap;
@@ -47,7 +78,7 @@ header {
 }
 
 .game-title {
-  color: black;
+  color: var(--c-gold);
   font-weight: bolder;
   font-size: larger;
   font-style: italic;
@@ -62,8 +93,8 @@ footer {
   display: flex;
   justify-content: center;
 
-  background-color: black;
-  color: bisque;
+  background-color: var(--c-bg-deep);
+  color: var(--c-text-dim);
   padding: 8px 0;
 
   margin-top: 5vh;

@@ -12,27 +12,26 @@
     height: var(--slot-h);
     flex: 0 0 auto;
 
-    background-color: white;
+    background-color: rgba(10, 8, 6, 0.3);
     border-radius: 8px;
     overflow: visible;
+  border: 2px solid rgba(255, 240, 210, 0.22);
 }
 
 .character-slot.evolved {
-    background: linear-gradient(135deg, #fff4a3, #ffd700, #b8860b);
-    border: 2px solid #fff1a8;
-    box-shadow:
-        0 0 6px rgba(255, 215, 0, 0.8),
-        inset 0 0 8px rgba(255, 255, 255, 0.5);
+    background: var(--c-card-evolved);
+    border: 2px solid var(--c-card-evolved-edge);
+    box-shadow: 0 0 8px rgba(217, 164, 65, 0.8), inset 0 0 8px rgba(255, 255, 255, 0.4);
+  color: var(--c-card-evolved-text);
 }
 
-.character-slot.normal{
-  background: linear-gradient(135deg, #f5faff, #dceeff, #c5ddf5);
-    border: 2px solid #8eb8dc;
+.character-slot.normal {
+  background: var(--c-card);
+    border: 2px solid var(--c-card-edge);
     border-radius: 8px;
 
-    box-shadow:
-        0 1px 4px rgba(40, 90, 130, 0.25),
-        inset 0 0 5px rgba(255, 255, 255, 0.7);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5), inset 0 0 6px rgba(255, 255, 255, 0.25);
+  color: var(--c-card-text);
 }
 
 

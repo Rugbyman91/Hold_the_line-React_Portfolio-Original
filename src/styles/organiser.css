@@ -12,14 +12,13 @@
   width: min(1000px, 94%);
   margin: clamp(15px, 3vw, 25px) auto;
   padding: clamp(12px, 3vw, 25px);
-
-  background-color: blue;
   border-radius: 25px;
+  background: var(--c-wood);
+  border: 1px solid var(--c-wood-edge);
 }
 
-.start-battle{
-  background-color: purple;
-  color: yellow;
+.start-battle {
+  color: var(--c-ember-text);
   font-weight: bold;
   font-size: clamp(14px, 2vw, 18px);
   text-decoration: none;
@@ -33,10 +32,12 @@
   min-height: 45px;
 
   border-radius: 5px;
-  border: 2px solid yellow;
+  border: 2px solid var(--c-ember);
   padding: 10px clamp(14px, 3vw, 20px);
 
   white-space: nowrap;
+  background: var(--c-iron);
+  box-shadow: 0 0 10px rgba(230, 90, 30, 0.35);
 }
 
 .wallet {
@@ -102,9 +103,9 @@
   width: 100%;
   min-height: 115px;
   padding: 10px clamp(70px, 12vw, 100px) 10px clamp(15px, 3vw, 25px);
-
-  background-color: gray;
   border-radius: 20px;
+  background: var(--c-slate);
+  border: 1px solid var(--c-slate-edge);
 }
 
 .character-options img {
@@ -125,9 +126,9 @@
   width: 100%;
   min-height: 230px;
   padding: 10px;
-
-  background-color: gray;
   border-radius: 25px;
+  background: var(--c-moss);
+  border: 2px solid var(--c-wood-edge);
 }
 
 
@@ -163,4 +164,9 @@
     width: 100%;
     justify-content: center;
   }
+}
+
+/* Het reroll-icoon is zwart, op de donkere achtergrond maken we het licht */
+.retry-roll img {
+  filter: invert(1);
 }

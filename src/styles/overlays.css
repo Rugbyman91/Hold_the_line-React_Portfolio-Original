@@ -48,29 +48,27 @@
 }
 
 .character-detail.evolved {
-    background: linear-gradient(135deg, #fff4a3, #ffd700, #b8860b);
-    border: 2px solid #fff1a8;
-    box-shadow:
-        0 0 6px rgba(255, 215, 0, 0.8),
-        inset 0 0 8px rgba(255, 255, 255, 0.5);
+    background: var(--c-card-evolved);
+    border: 2px solid var(--c-card-evolved-edge);
+    box-shadow: 0 0 8px rgba(217, 164, 65, 0.8), inset 0 0 8px rgba(255, 255, 255, 0.4);
+  color: var(--c-card-evolved-text);
 }
 
-.character-detail.normal{
-  background: linear-gradient(135deg, #f5faff, #dceeff, #c5ddf5);
-    border: 2px solid #8eb8dc;
+.character-detail.normal {
+  background: var(--c-card);
+    border: 2px solid var(--c-card-edge);
     border-radius: 8px;
 
-    box-shadow:
-        0 1px 4px rgba(40, 90, 130, 0.25),
-        inset 0 0 5px rgba(255, 255, 255, 0.7);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5), inset 0 0 6px rgba(255, 255, 255, 0.25);
+  color: var(--c-card-text);
 }
 
 /* =========================
      How To Play
 ========================= */
 
-.HowToPlay{
-  background-color: wheat;
+.HowToPlay {
+  background-color: var(--c-parchment);
   width: 75vw;
   display: flex;
   flex-direction: column;
@@ -78,6 +76,7 @@
   padding: 20px;
   border-radius: 15px;
   margin-top: 40px;
+  color: var(--c-ink);
 }
 
 .HowToPlay h1{
@@ -146,8 +145,8 @@ li{
    Battle resolution screen
 ========================= */
 
-.resolution-screen{  
-  background-color: wheat;
+.resolution-screen {  
+  background-color: var(--c-parchment);
   width: 75vw;
   display: flex;
   flex-direction: column;
@@ -157,6 +156,7 @@ li{
   margin-top: 40px;
   margin-bottom:40px;
   min-height: 70vh;
+  color: var(--c-ink);
 }
 
 .resolution-screen a{
@@ -180,20 +180,23 @@ li{
   margin-top: auto;
 }
 
-.olive{  
-  background-color: olivedrab;
+.olive {  
+  background-color: #3f5a2e;
   padding: 14px;
   border-radius: 8px;
+  color: #f1ead6;
 }
 
-.scarlet{
-  background-color: red;
+.scarlet {
+  background-color: var(--c-terracotta);
   padding: 14px;
   border-radius: 8px;
+  color: #fdebd9;
 }
 
-.goldenrod{
-  background-color: gold;
+.goldenrod {
+  background-color: var(--c-gold);
   padding: 14px;
   border-radius: 8px;
+  color: #1a1206;
 }
