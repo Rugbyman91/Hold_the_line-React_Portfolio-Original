@@ -1,0 +1,135 @@
+/* =========================
+   CHARACTER SLOT
+========================= */
+
+.character-slot {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    width: var(--slot-w);
+    height: var(--slot-h);
+    flex: 0 0 auto;
+
+    background-color: white;
+    border-radius: 8px;
+    overflow: visible;
+}
+
+.character-slot.evolved {
+    background: linear-gradient(135deg, #fff4a3, #ffd700, #b8860b);
+    border: 2px solid #fff1a8;
+    box-shadow:
+        0 0 6px rgba(255, 215, 0, 0.8),
+        inset 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+.character-slot.normal{
+  background: linear-gradient(135deg, #f5faff, #dceeff, #c5ddf5);
+    border: 2px solid #8eb8dc;
+    border-radius: 8px;
+
+    box-shadow:
+        0 1px 4px rgba(40, 90, 130, 0.25),
+        inset 0 0 5px rgba(255, 255, 255, 0.7);
+}
+
+
+/* =========================
+   CHARACTER NAME
+========================= */
+
+.character-slot h4 {
+  margin: 0;
+
+  font-size: clamp(9px, 1.4vw, 11px);
+  text-align: center;
+
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* =========================
+   CHARACTER IMAGE
+========================= */
+
+.card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.card img {
+  height: clamp(45px, 7vw, 60px);
+  max-width: 100%;
+
+  object-fit: cover;
+  display: block;
+}
+
+
+/* =========================
+   CHARACTER STATS
+========================= */
+
+.card-details {
+  display: flex;
+  justify-content: space-between;
+
+  width: 100%;
+  font-size: clamp(10px, 1.4vw, 11px);
+}
+
+.hp {
+  background-image: url('../assets/images/heart.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  color: greenyellow;
+
+  width: clamp(18px, 3vw, 25px);
+  height: clamp(18px, 3vw, 25px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gold{
+  background-image: url('../assets/images/gold.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  color: black;
+
+  width: clamp(14px, 2.4vw, 18px);
+  height: clamp(14px, 2.4vw, 18px);
+  margin-top: 8px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.strength{
+  background-image: url('../assets/images/shield.png');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  color: black;
+
+  width: clamp(18px, 3vw, 25px);
+  height: clamp(18px, 3vw, 25px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
