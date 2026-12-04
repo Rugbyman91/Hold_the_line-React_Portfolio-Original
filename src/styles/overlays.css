@@ -108,6 +108,12 @@ li{
   gap: 20px;
 }
 
+.card-explaination img{
+  width: 92px;
+  height: auto;
+  align-self: center;
+}
+
 .red{
   background-color: red;
   padding: 3px;

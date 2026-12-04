@@ -56,6 +56,9 @@ export default function HowToPlay(){
                     <span className="purple">Your wallet:</span> The gold you have. Gold you don't spend stays in your
                     wallet for the next round.
                 </p>
+
+            <img src="./HowToPlay/ShopScreen3.png" alt="Selling and evolving units" className="HowToPlay-image"/>
+
                 <p>
                     <span className="yellow">Selling:</span> Drag a unit from your army or bench back to the shop to sell
                     it. A normal unit gives you 1 gold, an evolved unit 3 gold.
