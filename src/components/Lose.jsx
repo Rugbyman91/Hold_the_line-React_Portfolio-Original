@@ -1,9 +1,9 @@
 import { NavLink } from "react-router"
-import { useGame } from "../context/GameContext"
+import { useRunNavigation } from "../hooks/useRunNavigation"
 
 export default function Lose()
 {
-     const { ResetGame, RestartSameFactions } = useGame()
+    const { restartRun, resetRun } = useRunNavigation()
 
     return(
         <div className="resolution-screen">
@@ -12,15 +12,15 @@ export default function Lose()
             <p>Reset to go back to faction selection</p>
             <p>Restart to go back to faction selection with the same factions selected</p>
             <div className="bottom-buttons">
-                <NavLink 
-                    to="/organiser" 
-                    onClick={() => RestartSameFactions()}
+                <NavLink
+                    to="/organiser"
+                    onClick={restartRun}
                     className="start-run">
                         Restart run
                 </NavLink>
-                <NavLink 
-                    to="/" 
-                    onClick={() => ResetGame()} 
+                <NavLink
+                    to="/"
+                    onClick={resetRun}
                     className="start-run">
                         Reset
                 </NavLink>

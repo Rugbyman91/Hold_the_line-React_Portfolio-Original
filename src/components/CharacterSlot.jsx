@@ -10,7 +10,11 @@ export function CharacterSlot({ character, index, source, onDragStart, onDrop, o
         <div
             className={slotClass(character)}
             onDragOver={(event) => event.preventDefault()}
-            onDrop={() => onDrop(index, source)}
+            onDrop={(event) => {
+                // Niet ook nog eens laten afhandelen door de rij rond het slot
+                event.stopPropagation()
+                onDrop(index, source)
+            }}
         >
             {character && (
                 <div>

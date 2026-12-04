@@ -86,6 +86,9 @@ export function getEvoCharacterById(id) {
 const imageCache = {};
 
 function preloadImages() {
+  // In de tests (Node) bestaat Image niet
+  if (typeof Image === "undefined") return;
+
   characterDefenitions.forEach((character) => {
     const images = [
       character.image,

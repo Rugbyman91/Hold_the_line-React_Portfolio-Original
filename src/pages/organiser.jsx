@@ -3,7 +3,7 @@ import { Link } from 'react-router'
 import { useGame } from '../context/GameContext'
 import { getCharacterById } from '../Data/Characters/characterManager'
 import { rollShop, checkUpgrade } from '../game/shop'
-import { SHOP_SIZE, TEAM_SIZE, BENCH_SIZE } from '../Data/constants'
+import { SHOP_SIZE, TEAM_SIZE, BENCH_SIZE, REROLL_COST } from '../Data/constants'
 import { CharacterSlot } from '../components/CharacterSlot'
 import CharacterDetail from '../components/CharacterDetail'
 import Overlay from '../components/Overlay'
@@ -16,12 +16,18 @@ export default function Organiser(){
     const [shopCharacters, setShopCharacters] = React.useState(() => rollShop(selectedFaction, tier))
     const [paidReroll, setPaidReroll] = React.useState(false);
 
+    // De eerste reroll per ronde is gratis, daarna kost het goud
     function rerollTheShop(){
-        if(wallet > 0){
-            if(paidReroll){ setWallet(wallet -1); }
-            else{ setPaidReroll(true); }
-            setShopCharacters(rollShop(selectedFaction, tier));
+        if(!paidReroll){
+            setPaidReroll(true)
         }
+        else if(wallet >= REROLL_COST){
+            setWallet(prev => prev - REROLL_COST)
+        }
+        else{
+            return
+        }
+        setShopCharacters(rollShop(selectedFaction, tier))
     }
 
     function handleDragStart(index, source) {
@@ -29,6 +35,9 @@ export default function Organiser(){
     }
 
     function handleDrop(targetIndex, targetSource) {
+        // Iets van buiten het spel gesleept (tekst, bestand, ...)
+        if (draggedId === null) return
+
         const sourceIndex = draggedId.index
         const source = draggedId.source
         const isPlayerSlot = (place) => place === "team" || place === "bench"
@@ -67,13 +76,14 @@ export default function Organiser(){
         setTeamPlayer(upgraded.team)
         setBenchPlayer(upgraded.bench)
 
-        setWallet(wallet - character.price)
+        setWallet(prev => prev - character.price)
     }
 
     // TEAM / BENCH -> SHOP = verkopen
     function sellCharacter(sourceIndex, source) {
         const sourceArray = getArray(source)
-        setWallet(wallet + sourceArray[sourceIndex].sellValue)
+        const sellValue = sourceArray[sourceIndex].sellValue
+        setWallet(prev => prev + sellValue)
         sourceArray[sourceIndex] = null
         setArray(source, sourceArray)
     }
@@ -139,7 +149,7 @@ export default function Organiser(){
                     {createSlots(SHOP_SIZE, shopCharacters, "shop")}
                     <div className='retry-roll'>
                         <img src='./assets/images/retry.png' onClick={() => rerollTheShop()}/>
-                        {paidReroll && <span className='retry-roll-price'>1</span>}
+                        {paidReroll && <span className='retry-roll-price'>{REROLL_COST}</span>}
                     </div>
                     <span className="wallet">Wallet: {wallet} <img src='./assets/images/gold.png' alt='Gold' /></span>
                 </div>

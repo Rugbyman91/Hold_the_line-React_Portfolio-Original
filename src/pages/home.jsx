@@ -2,96 +2,92 @@ import React from "react";
 import { NavLink } from "react-router"
 import { useGame } from "../context/GameContext"
 import { factions } from "../Data/Characters/characterManager";
+import { MAX_AMOUNT_FACTIONS } from "../Data/constants"
 import HowToPlay from "../components/HowToPlay"
 import Overlay from "../components/Overlay"
 
-function App() {
-        
-        const { setTeamPlayer, setBenchPlayer, selectedFaction, setSelectedFaction,
-                amountOfFactions, setAmountOfFactions, ConfirmFaction } = useGame();
-        const [showHowTo, setShowHowTo] = React.useState(false)
+export default function Home() {
 
-        function selectFaction(faction){
-                const newFaction = selectedFaction.includes(faction)
-                        ? selectedFaction.filter(item => item !== faction)
-                        : [...selectedFaction, faction]
-                if(newFaction.length <= amountOfFactions) { setSelectedFaction(newFaction)}
+    const { selectedFaction, setSelectedFaction, amountOfFactions, setAmountOfFactions,
+            ConfirmFaction, RestartSameFactions } = useGame();
+    const [showHowTo, setShowHowTo] = React.useState(false)
+
+    function selectFaction(faction){
+        const newFaction = selectedFaction.includes(faction)
+            ? selectedFaction.filter(item => item !== faction)
+            : [...selectedFaction, faction]
+        if(newFaction.length <= amountOfFactions) { setSelectedFaction(newFaction) }
+    }
+
+    function lowerAmountOfFactions(){
+        if(amountOfFactions <= 1) return
+
+        setAmountOfFactions(amountOfFactions - 1)
+        if(selectedFaction.length > amountOfFactions - 1){
+            setSelectedFaction(selectedFaction.slice(0, amountOfFactions - 1))
         }
-        function lowerAmountOfFactions(){
-                if(amountOfFactions > 1){
-                        setAmountOfFactions(amountOfFactions - 1)
-                }
-                if(selectedFaction.length > amountOfFactions - 1 && amountOfFactions > 1){
-                        const newFaction = selectedFaction.slice(0, amountOfFactions - 1)
-                        setSelectedFaction(newFaction)
-                }
-        }  
-        function chosenFactionElements() {
-                return selectedFaction.map(element => (
-                        <span 
-                                className={element} key={element}
-                                onClick={() => selectFaction(element)}>
-                        {element}
-                        </span>
-                ));
-                }
-        return (
+    }
+
+    function raiseAmountOfFactions(){
+        if(amountOfFactions < MAX_AMOUNT_FACTIONS){
+            setAmountOfFactions(amountOfFactions + 1)
+        }
+    }
+
+    // Een nieuwe run begint altijd met een leeg team, startgoud en wave 1
+    function startRun(){
+        RestartSameFactions()
+        ConfirmFaction(selectedFaction)
+    }
+
+    return (
         <>
-        {showHowTo && (
+            {showHowTo && (
                 <Overlay onClose={() => setShowHowTo(false)}>
-                        <HowToPlay />
+                    <HowToPlay />
                 </Overlay>
-        )}
-                <div className="home-background">
-                        <h1>Select your factions</h1>
-                        <div className="chosen-faction-container">
-                                <p>
-                                Select {amountOfFactions} factions to start your run{selectedFaction.length < 1 ? "." : ":"}
-                                </p>
-                                {selectedFaction.length > 0 && chosenFactionElements()}
-                        </div>
-                        <div className="faction-amount">
-                                <button onClick={() => lowerAmountOfFactions()}>-</button>
-                                <span>{selectedFaction.length} / {amountOfFactions}</span>
-                                <button onClick={() => amountOfFactions < 5 ? setAmountOfFactions(amountOfFactions + 1) : null}>+</button>
-                        </div>
-                                
+            )}
+            <div className="home-background">
+                <h1>Select your factions</h1>
+                <div className="chosen-faction-container">
+                    <p>
+                        Select {amountOfFactions} factions to start your run{selectedFaction.length < 1 ? "." : ":"}
+                    </p>
+                    {selectedFaction.map(faction => (
+                        <span
+                            className={faction} key={faction}
+                            onClick={() => selectFaction(faction)}>
+                            {faction}
+                        </span>
+                    ))}
                 </div>
-                <nav className="faction-navigation">
-
-                        {factions.map(faction => (
-                        <button
-                                key={faction}
-                                className={`nav-button ${
-                                selectedFaction?.includes(faction)
-                                        ? "selected"
-                                        : ""
-                                }`}
-                                onClick={() => selectFaction(faction)}
-                        >
-                                {faction}
-                        </button>
-                        ))}
-
-                </nav>
-                <div className="bottom-buttons">
-                        <button className="start-run" onClick={() => setShowHowTo(true)}>How to play</button>
-                        {selectedFaction.length === amountOfFactions && (
-                        <NavLink
-                                to="/organiser"
-                                className="start-run"
-                                onClick={() => {
-                                setTeamPlayer([null, null, null, null, null, null, null, null])
-                                setBenchPlayer([null, null, null, null, null])
-                                ConfirmFaction(selectedFaction)
-                                }}
-                        >
-                                Start Run
-                        </NavLink>)}
+                <div className="faction-amount">
+                    <button onClick={lowerAmountOfFactions}>-</button>
+                    <span>{selectedFaction.length} / {amountOfFactions}</span>
+                    <button onClick={raiseAmountOfFactions}>+</button>
                 </div>
-                
+            </div>
+
+            <nav className="faction-navigation">
+                {factions.map(faction => (
+                    <button
+                        key={faction}
+                        className={`nav-button ${selectedFaction.includes(faction) ? "selected" : ""}`}
+                        onClick={() => selectFaction(faction)}
+                    >
+                        {faction}
+                    </button>
+                ))}
+            </nav>
+
+            <div className="bottom-buttons">
+                <button className="start-run" onClick={() => setShowHowTo(true)}>How to play</button>
+                {selectedFaction.length === amountOfFactions && (
+                    <NavLink to="/organiser" className="start-run" onClick={startRun}>
+                        Start Run
+                    </NavLink>
+                )}
+            </div>
         </>
-        )
+    )
 }
-
-export default App

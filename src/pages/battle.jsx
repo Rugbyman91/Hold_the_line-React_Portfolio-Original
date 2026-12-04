@@ -17,8 +17,7 @@ export default function Battle(){
         selectedEnemyFaction,
         wave,
         setWallet,
-        setWave,
-        setIgnoreBattleProtection
+        setWave
     } = useGame()
     const currentWave = getWave(wave, selectedEnemyFaction)
     const battleBoardRef = React.useRef(null)
@@ -58,7 +57,6 @@ export default function Battle(){
             if (cancelled) return
 
             if (result === "lose") {
-                setIgnoreBattleProtection(true)
                 setLost(true);
                 return
             }
@@ -74,7 +72,6 @@ export default function Battle(){
             }
 
             if (result === "win" && wave === MAX_WAVE) {
-                setIgnoreBattleProtection(true)
                 setVictorious(true)
                 return
             }

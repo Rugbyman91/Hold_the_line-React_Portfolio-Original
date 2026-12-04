@@ -12,11 +12,11 @@ export function ShopProtection() {
 }
 
 export function BattleProtection() {
-    const { selectedEnemyFaction, teamPlayer, ignoreBattleProtection } = useGame()
+    const { selectedEnemyFaction, teamPlayer } = useGame()
 
     const hasTeam = teamPlayer.some(character => character !== null)
 
-    if (selectedEnemyFaction === null || (!hasTeam && !ignoreBattleProtection)) {
+    if (selectedEnemyFaction === null || !hasTeam) {
         return <Navigate to="/" replace />
     }
 

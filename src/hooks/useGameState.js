@@ -19,7 +19,6 @@ export function useGameState(){
     const [wave, setWave] = React.useState(STARTING_WAVE)
     const [selectedFaction, setSelectedFaction] = React.useState([])
     const [amountOfFactions, setAmountOfFactions] = React.useState(STANDARD_AMOUNT_FACTIONS)
-    const [ignoreBattleProtection, setIgnoreBattleProtection] = React.useState(false)
     const tier = getTier(wave)
 
     function RestartSameFactions(){
@@ -57,8 +56,6 @@ export function useGameState(){
         tier,
         ConfirmFaction,
         ResetGame,
-        RestartSameFactions,
-        ignoreBattleProtection,
-        setIgnoreBattleProtection
+        RestartSameFactions
     }
 }

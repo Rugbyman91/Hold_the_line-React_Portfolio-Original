@@ -1,9 +1,9 @@
 import { NavLink } from "react-router"
-import { useGame } from "../context/GameContext"
+import { useRunNavigation } from "../hooks/useRunNavigation"
 
 export default function Victory()
 {
-     const { ResetGame, RestartSameFactions } = useGame()
+    const { restartRun, resetRun } = useRunNavigation()
 
     return(
         <div className="resolution-screen">
@@ -14,13 +14,13 @@ export default function Victory()
             <div className="bottom-buttons2">
                 <NavLink 
                     to="/organiser"
-                    onClick={() => RestartSameFactions()}
+                    onClick={restartRun}
                     className="start-run">
                         Restart run
                 </NavLink>
                 <NavLink 
                     to="/" 
-                    onClick={() => ResetGame()}
+                    onClick={resetRun}
                     className="start-run">
                         Reset
                 </NavLink>

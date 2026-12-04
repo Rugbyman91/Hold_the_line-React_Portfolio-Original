@@ -3,9 +3,10 @@ import { createRoot } from 'react-dom/client'
 import {
     createHashRouter,
     createRoutesFromElements,
-    Route,
-    RouterProvider
+    Route
 } from "react-router"
+// RouterProvider uit react-router/dom, nodig voor navigate(..., { flushSync: true })
+import { RouterProvider } from "react-router/dom"
 import './index.css'
 import Layout from './components/Layout.jsx'
 import Home from './pages/home.jsx'
