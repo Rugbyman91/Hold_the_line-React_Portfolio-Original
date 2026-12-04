@@ -94,7 +94,7 @@ export default function Battle(){
             {won && <Overlay><Won /></Overlay>}
             {victorious && <Overlay><Victory /></Overlay>}
 
-            <h1>Battle Page</h1>
+            <h1 className="indent">Battle Page</h1>
 
             <div className="character-container" ref={battleBoardRef}>
                 <h2>Wave: {wave}</h2>
