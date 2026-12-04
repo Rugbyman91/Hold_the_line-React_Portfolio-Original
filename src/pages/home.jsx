@@ -50,16 +50,7 @@ export default function Home() {
             <div className="home-background">
                 <h1>Select your factions</h1>
                 <div className="chosen-faction-container">
-                    <p>
-                        Select {amountOfFactions} factions to start your run{selectedFaction.length < 1 ? "." : ":"}
-                    </p>
-                    {selectedFaction.map(faction => (
-                        <span
-                            className={faction} key={faction}
-                            onClick={() => selectFaction(faction)}>
-                            {faction}
-                        </span>
-                    ))}
+                    <p>Select {amountOfFactions} factions to start your run.</p>
                 </div>
                 <div className="faction-amount">
                     <button onClick={lowerAmountOfFactions}>-</button>
@@ -72,7 +63,7 @@ export default function Home() {
                 {factions.map(faction => (
                     <button
                         key={faction}
-                        className={`nav-button ${selectedFaction.includes(faction) ? "selected" : ""}`}
+                        className={`nav-button ${faction} ${selectedFaction.includes(faction) ? "selected" : ""}`}
                         onClick={() => selectFaction(faction)}
                     >
                         {faction}

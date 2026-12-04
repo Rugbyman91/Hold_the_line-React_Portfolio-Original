@@ -20,12 +20,9 @@
   align-items: center;
 
   width: min(500px, 90%);
-  max-height: 90vh;
+  max-height: calc(100vh - 80px);
   padding: clamp(15px, 4vw, 25px);
 
-  box-sizing: border-box;
-
-  background-color: white;
   border-radius: 15px;
   margin-top: 40px;
 }
@@ -35,7 +32,10 @@
   font-size: clamp(18px, 3vw, 24px);
 }
 
+/* De foto krimpt mee als het scherm te laag is, zodat de tekst eronder binnen de kaart blijft */
 .character-detail img {
+  min-height: 0;
+  flex-shrink: 1;
   max-width: 100%;
   max-height: 500px;
 
@@ -43,23 +43,21 @@
 }
 
 .character-detail p{
-  margin-top: 10px;
+  margin: 10px 0 0;
   font-size: clamp(18px, 3vw, 30px);
 }
 
 .character-detail.evolved {
-    background: var(--c-card-evolved);
-    border: 2px solid var(--c-card-evolved-edge);
-    box-shadow: 0 0 8px rgba(217, 164, 65, 0.8), inset 0 0 8px rgba(255, 255, 255, 0.4);
+  background: var(--c-card-evolved);
+  border: 2px solid var(--c-card-evolved-edge);
+  box-shadow: 0 0 8px rgba(217, 164, 65, 0.8), inset 0 0 8px rgba(255, 255, 255, 0.4);
   color: var(--c-card-evolved-text);
 }
 
 .character-detail.normal {
   background: var(--c-card);
-    border: 2px solid var(--c-card-edge);
-    border-radius: 8px;
-
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5), inset 0 0 6px rgba(255, 255, 255, 0.25);
+  border: 2px solid var(--c-card-edge);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5), inset 0 0 6px rgba(255, 255, 255, 0.25);
   color: var(--c-card-text);
 }
 

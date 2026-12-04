@@ -27,13 +27,10 @@
 }
 
 .faction-navigation button {
-
   padding: clamp(12px, 2.5vw, 20px) clamp(24px, 5vw, 40px);
 
-  color: var(--c-text);
   font-weight: bold;
   font-size: clamp(14px, 2vw, 18px);
-
   text-decoration: none;
 
   display: flex;
@@ -45,8 +42,12 @@
 
   border-radius: 5px;
   cursor: pointer;
-  background: var(--c-slate);
-  border: 2px solid var(--c-slate-edge);
+}
+
+/* Gekozen faction krijgt een gouden rand */
+.faction-navigation button.selected {
+  border-color: var(--c-gold);
+  box-shadow: 0 0 0 2px var(--c-gold), 0 0 14px rgba(217, 164, 65, 0.7);
 }
 
 .faction-amount{
@@ -57,92 +58,76 @@
 }
 
 .start-run {
-    color: var(--c-ember-text);
-    font-weight: bold;
-    font-size: clamp(14px, 2vw, 18px);
-    text-decoration: none;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    min-width: 160px;
-    min-height: 65px;
-
-    border-radius: 5px;
-    border: 2px solid var(--c-ember);
-    padding: 10px clamp(14px, 3vw, 20px);
-
-    white-space: nowrap;
   background: var(--c-iron);
+  color: var(--c-ember-text);
+  font-weight: bold;
+  font-size: clamp(14px, 2vw, 18px);
+  text-decoration: none;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-width: 160px;
+  min-height: 65px;
+
+  border-radius: 5px;
+  border: 2px solid var(--c-ember);
   box-shadow: 0 0 10px rgba(230, 90, 30, 0.35);
+  padding: 10px clamp(14px, 3vw, 20px);
+
+  white-space: nowrap;
 }
 
 .faction-amount button {
+  background: var(--c-slate);
   color: var(--c-text);
   border: var(--c-gold) solid 1px;
   font-size: large;
   border-radius: 10px;
-  background: var(--c-slate);
 }
 .faction-amount span{
   font-weight: bold;
 }
-.chosen-faction-container{
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
 .chosen-faction-container p {
-  padding: 10px;
-  color: var(--c-text);
-  border: var(--c-gold) solid 1px;
-  border-radius: 8px;
-  background: var(--c-wood);
+  font-size: clamp(15px, 2vw, 18px);
 }
 
-.chosen-faction-container span{
-  padding: 10px 20px;
-  border-radius: 5px;
-  font-weight: bolder;
-  font-size: larger;
-}
-
-.human {
+/* Kleuren per faction: stof + accentkleur voor tekst en rand */
+.faction-navigation .human {
+  background: linear-gradient(180deg, #2f62d6, #1a3c96);
   border: #f0c45a solid 2px;
   color: #f0c45a;
-  background: linear-gradient(180deg, #2f62d6, #1a3c96);
 }
-.elf {
+.faction-navigation .elf {
+  background: linear-gradient(180deg, #4f7a2e, #2c4a19);
   border: #f1e2c4 solid 2px;
   color: #f1e2c4;
-  background: linear-gradient(180deg, #4f7a2e, #2c4a19);
 }
-.dwarf {
+.faction-navigation .dwarf {
+  background: linear-gradient(180deg, #24427f, #12224a);
   border: #e3925a solid 2px;
   color: #e3925a;
-  background: linear-gradient(180deg, #24427f, #12224a);
 }
-.orc {
+.faction-navigation .orc {
+  background: linear-gradient(180deg, #b0b01e, #6f700c);
   border: #1f1c07 solid 2px;
   color: #1f1c07;
-  background: linear-gradient(180deg, #b0b01e, #6f700c);
 }
-.beast {
+.faction-navigation .beast {
+  background: linear-gradient(180deg, #a4432a, #6a2414);
   border: #5cc2b4 solid 2px;
   color: #5cc2b4;
-  background: linear-gradient(180deg, #a4432a, #6a2414);
 }
-.undead {
+.faction-navigation .undead {
+  background: linear-gradient(180deg, #8a3fd1, #55208f);
   border: #ece4cc solid 2px;
   color: #ece4cc;
-  background: linear-gradient(180deg, #8a3fd1, #55208f);
 }
-.dragon {
+.faction-navigation .dragon {
+  background: linear-gradient(180deg, #8e1f35, #561020);
   border: #e0b04a solid 2px;
   color: #e0b04a;
-  background: linear-gradient(180deg, #8e1f35, #561020);
 }
 
 .bottom-buttons{
@@ -152,9 +137,3 @@
   margin-top: 5vh;
 }
 
-
-/* Gekozen faction krijgt een gouden rand */
-.faction-navigation button.selected {
-  border-color: var(--c-gold);
-  box-shadow: 0 0 10px rgba(217, 164, 65, 0.6);
-}
