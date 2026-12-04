@@ -6,7 +6,7 @@
   --slot-w: clamp(55px, 8vw, 80px);
   --slot-h: clamp(75px, 10vw, 100px);
 
-  /* Kleuren (zelfde palet als de uitbreiding) */
+  /* Kleuren van het spel */
   --c-bg: #1a120c;
   --c-bg-deep: #120c08;
   --c-text: #efe2c6;
