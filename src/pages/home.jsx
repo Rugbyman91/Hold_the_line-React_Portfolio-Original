@@ -3,6 +3,7 @@ import { NavLink } from "react-router"
 import { useGame } from "../context/GameContext"
 import { factions } from "../Data/Characters/characterManager";
 import HowToPlay from "../components/HowToPlay"
+import Overlay from "../components/Overlay"
 
 function App() {
         
@@ -37,12 +38,9 @@ function App() {
         return (
         <>
         {showHowTo && (
-                <div
-                    className="overlay" 
-                    onClick={() => setShowHowTo(false)}
-                >
-                    <HowToPlay />
-                </div>
+                <Overlay onClose={() => setShowHowTo(false)}>
+                        <HowToPlay />
+                </Overlay>
         )}
                 <div className="home-background">
                         <h1>Select your factions</h1>

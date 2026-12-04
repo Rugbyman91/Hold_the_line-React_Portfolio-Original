@@ -1,16 +1,18 @@
 import React from 'react';
-import { createBattleSlots } from '../components/Functions/Functions'
 import { useGame } from '../context/GameContext'
 import { getWave } from '../Data/waveManager.js'
-import { battleMechanics, createEnemyTeam, createBattleTeam } from '../components/Functions/BattleFunctions.jsx';
-import { animateAttack, animateHit } from '../components/Functions/BattleAnimations.jsx'
+import { MAX_WAVE } from '../Data/constants'
+import { battleMechanics, createEnemyTeam, createBattleTeam } from '../game/battle'
+import { animateAttack, animateHit } from '../game/battleAnimations'
+import { BattleSlot } from '../components/CharacterSlot'
+import Overlay from '../components/Overlay'
 import Lost from "../components/Lose.jsx"
 import Won from "../components/Win.jsx"
 import Victory from "../components/Victory.jsx"
 
 export default function Battle(){
-    
-    const { 
+
+    const {
         teamPlayer,
         selectedEnemyFaction,
         wave,
@@ -20,23 +22,19 @@ export default function Battle(){
     } = useGame()
     const currentWave = getWave(wave, selectedEnemyFaction)
     const battleBoardRef = React.useRef(null)
-    const [battleTeam, setBattleTeam] = React.useState(() => {
-        const newTeam = createBattleTeam(teamPlayer)
-        return newTeam
-    })
-    const [enemyTeam, setEnemyTeam] = React.useState(() => {
-        return createEnemyTeam(currentWave)
-    })
+    const [battleTeam, setBattleTeam] = React.useState(() => createBattleTeam(teamPlayer))
+    const [enemyTeam, setEnemyTeam] = React.useState(() => createEnemyTeam(currentWave))
     const [lost, setLost] = React.useState(false)
     const [won, setWon] = React.useState(false)
     const [victorious, setVictorious] = React.useState(false)
 
     const battleSpeed = React.useRef(1)
-    
+
     function changeSpeed(speed) {
         battleSpeed.current = speed
     }
 
+    // Het gevecht start één keer, wanneer de pagina opent
     React.useEffect(() => {
 
         let cancelled = false
@@ -65,7 +63,7 @@ export default function Battle(){
                 return
             }
 
-            if (result === "win" && wave < 20) {
+            if (result === "win" && wave < MAX_WAVE) {
                 const reward = currentWave.gold
 
                 setWallet(prev => prev + reward)
@@ -75,7 +73,7 @@ export default function Battle(){
                 return
             }
 
-            if (result === "win" && wave === 20) {
+            if (result === "win" && wave === MAX_WAVE) {
                 setIgnoreBattleProtection(true)
                 setVictorious(true)
                 return
@@ -86,52 +84,47 @@ export default function Battle(){
         return () => {
             cancelled = true
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
+
+    // De vijand staat gespiegeld: backline bovenaan, frontline onderaan
+    const enemyOrder = [4, 5, 6, 7, 0, 1, 2, 3]
+    const playerOrder = [0, 1, 2, 3, 4, 5, 6, 7]
 
     return(
         <>
-            {
-                lost && <div className='overlay'>
-                    <Lost />
-                </div>
-            }{
-                won && <div className='overlay'>
-                    <Won />
-                </div>
-            }{
-                victorious && <div className='overlay'>
-                    <Victory />
-                </div>
-            }
+            {lost && <Overlay><Lost /></Overlay>}
+            {won && <Overlay><Won /></Overlay>}
+            {victorious && <Overlay><Victory /></Overlay>}
+
             <h1>Battle Page</h1>
 
             <div className="character-container" ref={battleBoardRef}>
                 <h2>Wave: {wave}</h2>
 
-                {/* ENEMY: backline eerst, daarna frontline */}
                 <div className="player-board">
                     <div className="character-board">
-                        {createBattleSlots(
-                            8,
-                            [
-                                ...enemyTeam.slice(4, 8),
-                                ...enemyTeam.slice(0, 4)
-                            ],
-                            "enemy",
-                            [4, 5, 6, 7, 0, 1, 2, 3]
-                        )}
+                        {enemyOrder.map(index => (
+                            <BattleSlot
+                                key={`${index}-enemy`}
+                                character={enemyTeam[index]}
+                                index={index}
+                                source="enemy"
+                            />
+                        ))}
                     </div>
                 </div>
 
-                {/* PLAYER: normale volgorde */}
                 <div className="player-board">
                     <div className="character-board">
-                        {createBattleSlots(
-                            8,
-                            battleTeam,
-                            "team",
-                            [0, 1, 2, 3, 4, 5, 6, 7]
-                        )}
+                        {playerOrder.map(index => (
+                            <BattleSlot
+                                key={`${index}-team`}
+                                character={battleTeam[index]}
+                                index={index}
+                                source="team"
+                            />
+                        ))}
                     </div>
                 </div>
                 <div className='battle-speed'>

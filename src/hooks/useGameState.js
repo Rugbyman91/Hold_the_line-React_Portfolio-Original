@@ -1,5 +1,5 @@
 import React from "react"
-import { getEnemyFaction } from "../components/Functions/BattleFunctions"
+import { getEnemyFaction } from "../game/battle"
 import { getTier } from "../game/shop"
 import {
     STARTING_GOLD,
