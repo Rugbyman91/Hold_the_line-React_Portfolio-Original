@@ -148,9 +148,9 @@ export default function Organiser(){
                     {createSlots(SHOP_SIZE, shopCharacters, "shop")}
                     <div className='retry-roll'>
                         <img src='./images/retry.png' alt='Reroll' onClick={() => rerollTheShop()}/>
-                        {paidReroll && <span className='retry-roll-price'>{REROLL_COST}</span>}
+                        {paidReroll && <span className='coin retry-roll-price'>{REROLL_COST}</span>}
                     </div>
-                    <span className="wallet">Wallet: {wallet} <img src='./images/gold.png' alt='Gold' /></span>
+                    <span className="wallet">Wallet: {wallet} <span className="coin" /></span>
                 </div>
                 <div className="player-board">
                     <div className="character-board">

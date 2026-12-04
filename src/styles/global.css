@@ -22,6 +22,7 @@
   --c-terracotta: #9c4a2a;
   --c-slate-blue: #4f7590;
   --c-gold: #d9a441;
+  --c-gold-coin: radial-gradient(circle at 35% 35%, #fbe3a0, #d9a441 60%, #9a6b1c);
   --c-iron: linear-gradient(180deg, #403a34 0%, #221d19 55%, #2e2823 100%);
   --c-ember: #e2561f;
   --c-ember-text: #ffd9a0;
@@ -98,4 +99,23 @@ footer {
   padding: 8px 0;
 
   margin-top: 5vh;
+}
+
+/* =========================
+   COIN
+========================= */
+
+.coin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+
+  background: var(--c-gold-coin);
+  color: #1a1206;
+  font-weight: bold;
 }

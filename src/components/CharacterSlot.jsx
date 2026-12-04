@@ -1,3 +1,5 @@
+import StatBadge from "./StatBadge"
+
 function slotClass(character) {
     if (!character) return "character-slot"
     return `character-slot ${character.evolved ? "evolved" : "normal"}`
@@ -30,11 +32,11 @@ export function CharacterSlot({ character, index, source, onDragStart, onDrop, o
                     </div>
 
                     <div className="card-details">
-                        <span className="hp">{character.hp}</span>
+                        <StatBadge kind="hp" value={character.hp} />
                         {source === "shop" && (
-                            <span className="gold">{character.price}</span>
+                            <span className="coin gold">{character.price}</span>
                         )}
-                        <span className="strength">{character.strength}</span>
+                        <StatBadge kind="strength" value={character.strength} />
                     </div>
                 </div>
             )}
@@ -59,8 +61,8 @@ export function BattleSlot({ character, index, source }) {
                     </div>
 
                     <div className="card-details">
-                        <span className="hp">{character.hp}</span>
-                        <span className="strength">{character.strength}</span>
+                        <StatBadge kind="hp" value={character.hp} />
+                        <StatBadge kind="strength" value={character.strength} />
                     </div>
                 </>
             )}

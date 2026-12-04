@@ -89,13 +89,9 @@ function preloadImages() {
   // geen Image in Node (tests)
   if (typeof Image === "undefined") return;
 
+  // alleen de kleine kaartfoto's, detailfoto's pas bij openen
   characterDefenitions.forEach((character) => {
-    const images = [
-      character.image,
-      character.detailImage,
-      character.evoImage,
-      character.evoDetailImage,
-    ];
+    const images = [character.image, character.evoImage];
 
     images.forEach((src) => {
       if (!src) return;

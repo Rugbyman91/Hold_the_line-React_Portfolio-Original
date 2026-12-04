@@ -52,9 +52,9 @@
   white-space: nowrap;
 }
 
-.wallet img {
+.wallet .coin {
   width: clamp(14px, 2vw, 20px);
-  max-height: 20px;
+  height: clamp(14px, 2vw, 20px);
 }
 
 .retry-roll {
@@ -76,11 +76,6 @@
 
   font-size: clamp(11px, 1.6vw, 14px);
   z-index: 2;
-
-  background-image: url('../assets/images/gold.png');
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
 
   height: 65%;
   width: 65%;

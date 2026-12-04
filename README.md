@@ -61,9 +61,9 @@ All game rules live in plain JavaScript in `src/game` and `src/Data`, separate f
 ```
 Portfolio/
 ├── public/
-│   ├── cardimages/         # Unit artwork
+│   ├── cardimages/         # Unit artwork (cards/ = small WebP versions)
 │   ├── HowToPlay/          # Screenshots used in the in-game guide
-│   └── images/             # Icons (gold, heart, shield, reroll)
+│   └── images/             # Reroll icon
 ├── Screenshots/            # Screenshots for this README
 └── src/
     ├── components/         # Layout, header, unit slots, overlays, result screens
