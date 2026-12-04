@@ -86,42 +86,12 @@ Portfolio/
 
 ## Getting Started
 
-### Prerequisites
-
-- Node.js and npm
-
-### 1. Clone the repository
-
-```
-git clone https://github.com/Rugbyman91/Hold_the_line-React_Portfolio-Original.git
-cd Hold_the_line-React_Portfolio-Original
-```
-
-### 2. Install the dependencies
-
-```
-npm install
-```
-
-### 3. Start the development server
-
-```
-npm run dev
-```
-
-Open your browser at the address Vite shows (by default http://localhost:5173).
-
-### Build for production
-
-```
-npm run build
-```
-
-The `dist` folder can be zipped and uploaded to itch.io as an HTML5 game.
+Play the game in your browser on itch.io: https://rugbyman91.itch.io/hold-the-line
 
 ## Running the Tests
 
 ```
+npm install
 npm test
 ```
 
